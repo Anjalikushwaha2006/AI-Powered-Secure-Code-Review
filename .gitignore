@@ -1,0 +1,15 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/.env
+
+# Dependencies
+**/node_modules/
+
+# Build files
+**/dist/
+
+# Logs
+*.log

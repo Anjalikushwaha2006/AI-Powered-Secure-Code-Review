@@ -1,0 +1,51 @@
+
+rules:
+  # Java
+  - id: java.hardcoded-password
+    languages:
+      - java
+    severity: ERROR
+    message: "Possible hardcoded password detected. Use secure configuration or a secret manager."
+    metadata:
+      category: security
+    pattern-regex: '(?i)\b(password|passwd|pwd|secret)\s*=\s*"[^"]+"'
+
+  # Python
+  - id: python.hardcoded-password
+    languages:
+      - python
+    severity: ERROR
+    message: "Possible hardcoded password detected. Use environment variables or a secret manager."
+    metadata:
+      category: security
+    pattern-regex: '(?i)\b(password|passwd|pwd|secret)\s*=\s*["''][^"'']+["'']'
+
+  # JavaScript
+  - id: javascript.hardcoded-password
+    languages:
+      - javascript
+    severity: ERROR
+    message: "Possible hardcoded password detected. Use secure configuration."
+    metadata:
+      category: security
+    pattern-regex: '(?i)\b(password|passwd|pwd|secret)\s*=\s*["''][^"'']+["'']'
+
+  # C
+  - id: c.hardcoded-password
+    languages:
+      - c
+    severity: ERROR
+    message: "Possible hardcoded password detected. Avoid storing credentials in source code."
+    metadata:
+      category: security
+    pattern-regex: '(?i)\b(password|passwd|pwd|secret)\b\s*=\s*"[^"]+"'
+
+  # C++
+  - id: cpp.hardcoded-password
+    languages:
+      - cpp
+    severity: ERROR
+    message: "Possible hardcoded password detected. Avoid storing credentials in source code."
+    metadata:
+      category: security
+    pattern-regex: '(?i)\b(password|passwd|pwd|secret)\b\s*=\s*"[^"]+"'
